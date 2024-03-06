@@ -1,12 +1,12 @@
 import {
-  checkMaxStraightLineExceeded,
-  checkMinStraightLineNotReached,
   dijkstra,
-} from "./GraphUtils";
+  maxStraightLineExceeded,
+  minStraightLineNotReached,
+} from "./Dijkstra";
+import { Direction } from "./Direction";
 import { Node } from "./Node";
 
 export class Graph {
-  graph: Node[][] = [];
   costMatrix: number[][] = [];
   shortestPath: Node[] = [];
   minStraightLine: number;
@@ -20,8 +20,8 @@ export class Graph {
     this.costMatrix = inputLines.map((line) =>
       line.split("").map((num) => parseInt(num))
     );
-    this.minStraightLine = minStraightLine;
     this.maxStraightLine = maxStraightLine;
+    this.minStraightLine = minStraightLine;
   }
 
   getMinStraightLine(): number {
@@ -50,6 +50,7 @@ export class Graph {
   getNeighbors(node: Node): Node[] {
     const neighbors: Node[] = [];
     const { i, j } = node;
+
     //last node
     if (
       i === this.costMatrix.length - 1 &&
@@ -58,11 +59,11 @@ export class Graph {
       return [];
     }
 
-    for (let [iNeighbor, jNeighbor] of [
-      [i + 1, j],
-      [i - 1, j],
-      [i, j + 1],
-      [i, j - 1],
+    for (let [iNeighbor, jNeighbor, direction] of [
+      [i + 1, j, Direction.DOWN],
+      [i - 1, j, Direction.UP],
+      [i, j + 1, Direction.RIGHT],
+      [i, j - 1, Direction.LEFT],
     ]) {
       //exclude previous node
       if (iNeighbor === node.previous?.i && jNeighbor === node.previous?.j) {
@@ -78,7 +79,7 @@ export class Graph {
       }
       // exclude straight line
       if (
-        checkMaxStraightLineExceeded(
+        maxStraightLineExceeded(
           node,
           iNeighbor,
           jNeighbor,
@@ -89,7 +90,7 @@ export class Graph {
       }
       // exclude turn if under minStrainghtLine
       if (
-        checkMinStraightLineNotReached(
+        minStraightLineNotReached(
           node,
           iNeighbor,
           jNeighbor,
@@ -109,6 +110,7 @@ export class Graph {
           iNeighbor === i ? node.straightLineHorizontal + 1 : 0,
         straightLineVertical:
           jNeighbor === j ? node.straightLineVertical + 1 : 0,
+        direction,
       });
     }
     return neighbors;

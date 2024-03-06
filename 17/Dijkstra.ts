@@ -6,9 +6,7 @@ export function dijkstra(graph: Graph): Node {
   //initialize
   const startNode: Node = graph.getStartingNode();
   startNode.pi = 0;
-  const priorityQueue: PriorityQueue = new PriorityQueue(
-    graph.getMinStraightLine()
-  );
+  const priorityQueue: PriorityQueue = new PriorityQueue();
   priorityQueue.insert(startNode);
 
   let revisitedNodesCount: number = 0;
@@ -41,6 +39,8 @@ export function dijkstra(graph: Graph): Node {
       priorityQueue.insert(neighbor);
     }
   }
+  console.log("revisitedNodesCount", revisitedNodesCount);
+  console.log("recomputeNodesCount", recomputeNodesCount);
   return destinationNode;
 }
 
@@ -52,7 +52,7 @@ export function dijkstra(graph: Graph): Node {
  * @param maxStraightLine the number of maximum straight steps allowed
  * @returns `true` if the maximum number of straight steps would be exceeded, `false` otherwise
  */
-export function checkMaxStraightLineExceeded(
+export function maxStraightLineExceeded(
   node: Node,
   iNeighbor: number,
   jNeighbor: number,
@@ -80,7 +80,7 @@ export function checkMaxStraightLineExceeded(
  * @param minStraightLine the number of minimum straight steps required before turning
  * @returns `true` if the minimum number of straight steps would not be reached, `false` otherwise
  */
-export function checkMinStraightLineNotReached(
+export function minStraightLineNotReached(
   node: Node,
   iNeighbor: number,
   jNeighbor: number,
@@ -115,5 +115,5 @@ export function checkMinStraightLineNotReached(
       return true;
     }
   }
-  throw new Error("checkMinStraightLineNotReached: Should not happen");
+  throw new Error("minStraightLineNotReached: Should not happen");
 }

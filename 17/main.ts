@@ -28,7 +28,8 @@ function secondPuzzleSolver(filePath: string) {
     (Date.now() - now) / 1000,
     "seconds"
   );
+  inputGraph.printShortestPath();
 }
 
-// firstPuzzleSolver("17/input.toy.txt");
+firstPuzzleSolver("17/input.txt");
 // secondPuzzleSolver("17/input.txt");

@@ -1,10 +1,9 @@
 import { Node } from "./Node";
 
 export class PriorityQueue {
-  constructor(public minStraightLine: number) {}
-
   private queue: Node[] = [];
-  private alreadyExtractedNodes: [number, number, number, number][] = [];
+  private alreadyExtractedNodes: [number, number, number, number, number][] =
+    [];
 
   public extractMin() {
     const extracted = this.queue.shift();
@@ -29,20 +28,24 @@ export class PriorityQueue {
       node.j,
       node.straightLineHorizontal,
       node.straightLineVertical,
+      node.direction!,
     ]);
   }
 
   public isAlreadyExtracted(node: Node) {
-    for (let [i, j, straightLineHorizontal, straightLineVertical] of this
-      .alreadyExtractedNodes) {
+    for (let [
+      i,
+      j,
+      straightLineHorizontal,
+      straightLineVertical,
+      direction,
+    ] of this.alreadyExtractedNodes) {
       if (
         node.i === i &&
         node.j === j &&
         node.straightLineHorizontal === straightLineHorizontal &&
-        node.straightLineVertical === straightLineVertical
-        //  &&
-        // (neighbor.straightLineHorizontal => this.minStraightLine ||
-        //   neighbor.straightLineVertical => this.minStraightLine)
+        node.straightLineVertical === straightLineVertical &&
+        node.direction === direction
       ) {
         return true;
       }

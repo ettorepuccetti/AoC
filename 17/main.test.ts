@@ -1,9 +1,6 @@
 import { syncReadFile } from "../utils/utils";
+import { maxStraightLineExceeded, minStraightLineNotReached } from "./Dijkstra";
 import { Graph } from "./Graph";
-import {
-  checkMaxStraightLineExceeded,
-  checkMinStraightLineNotReached,
-} from "./GraphUtils";
 import { Node } from "./Node";
 import { PriorityQueue } from "./PriorityQueue";
 
@@ -26,8 +23,8 @@ describe("17", () => {
       straightLineHorizontal: 3,
       straightLineVertical: 0,
     };
-    expect(checkMaxStraightLineExceeded(node, 10, 11, 3)).toBe(true);
-    expect(checkMaxStraightLineExceeded(node, 11, 10, 3)).toBe(false);
+    expect(maxStraightLineExceeded(node, 10, 11, 3)).toBe(true);
+    expect(maxStraightLineExceeded(node, 11, 10, 3)).toBe(false);
   });
 
   it("checkStraightLineExceeded Vertical", () => {
@@ -39,8 +36,8 @@ describe("17", () => {
       straightLineHorizontal: 0,
       straightLineVertical: 3,
     };
-    expect(checkMaxStraightLineExceeded(node, 10, 11, 3)).toBe(false);
-    expect(checkMaxStraightLineExceeded(node, 11, 10, 3)).toBe(true);
+    expect(maxStraightLineExceeded(node, 10, 11, 3)).toBe(false);
+    expect(maxStraightLineExceeded(node, 11, 10, 3)).toBe(true);
   });
 
   it("checkStraightLineExceeded not exceed", () => {
@@ -52,8 +49,8 @@ describe("17", () => {
       straightLineHorizontal: 2,
       straightLineVertical: 2,
     };
-    expect(checkMaxStraightLineExceeded(node, 10, 11, 3)).toBe(false);
-    expect(checkMaxStraightLineExceeded(node, 11, 10, 3)).toBe(false);
+    expect(maxStraightLineExceeded(node, 10, 11, 3)).toBe(false);
+    expect(maxStraightLineExceeded(node, 11, 10, 3)).toBe(false);
   });
 
   it("getNeighbors starting node", () => {
@@ -116,9 +113,11 @@ describe("17", () => {
     });
     expect(neighbors.length).toBe(2);
 
+    expect(neighbors[0].enteringCost).toBe(9);
     expect(neighbors[0].i).toBe(1);
     expect(neighbors[0].j).toBe(3);
     expect(neighbors[0].straightLineHorizontal).toBe(0);
+    expect(neighbors[0].straightLineVertical).toBe(1);
 
     expect(neighbors[1].i).toBe(0);
     expect(neighbors[1].j).toBe(4);
@@ -126,7 +125,7 @@ describe("17", () => {
   });
 
   it("priorityQueue alreadyExtracted", () => {
-    const pq = new PriorityQueue(0);
+    const pq = new PriorityQueue();
     const node: Node = {
       ...defaultNode,
       i: 10,
@@ -171,13 +170,13 @@ describe("17", () => {
       previous: defaultNode,
     };
     // min straight line not reached but still moving straight
-    expect(checkMinStraightLineNotReached(node, 10, 11, 5)).toBe(false);
+    expect(minStraightLineNotReached(node, 10, 11, 5)).toBe(false);
 
     // min straight line reached, attempt to turn allowed
-    expect(checkMinStraightLineNotReached(node, 11, 10, 3)).toBe(false);
+    expect(minStraightLineNotReached(node, 11, 10, 3)).toBe(false);
 
-    // min straight line not reached, attempt to turn not allowed
-    expect(checkMinStraightLineNotReached(node, 11, 10, 5)).toBe(true);
+    // attempt to move vertically, min straight line not reached, NOT allowed
+    expect(minStraightLineNotReached(node, 11, 10, 4)).toBe(true);
   });
 
   it("djikstra minPath on toy input part 1", () => {
@@ -196,7 +195,7 @@ describe("17", () => {
     expect(inputGraph.getShortestPathCost()).toBe(94);
   });
 
-  it("min path part2 on mini sample", () => {
+  it("dijkstra on mini sample", () => {
     const inputLines: string[] = [
       "111111111111",
       "999999999991",
@@ -206,5 +205,31 @@ describe("17", () => {
     ];
     const inputGraph: Graph = new Graph(inputLines, 10, 4);
     expect(inputGraph.getShortestPathCost()).toBe(71);
+  });
+
+  it("check horizontal and vertical straight lines count on neighbour of starting node", () => {
+    const graph: Graph = new Graph(
+      [
+        "51111", // prettier-ignore
+        "91190",
+      ],
+      3,
+      0
+    );
+
+    const neighbors = graph.getNeighbors({
+      ...defaultNode,
+      i: 0,
+      j: 0,
+    });
+    expect(neighbors.length).toBe(2);
+
+    expect(neighbors[0].enteringCost).toBe(9);
+    expect(neighbors[0].straightLineHorizontal).toBe(0);
+    expect(neighbors[0].straightLineVertical).toBe(1);
+
+    expect(neighbors[1].enteringCost).toBe(1);
+    expect(neighbors[1].straightLineHorizontal).toBe(1);
+    expect(neighbors[1].straightLineVertical).toBe(0);
   });
 });

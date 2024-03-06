@@ -1,3 +1,5 @@
+import { Direction } from "./Direction";
+
 export interface Node {
   enteringCost: number;
   pi: number;
@@ -6,5 +8,5 @@ export interface Node {
   previous?: Node;
   straightLineHorizontal: number;
   straightLineVertical: number;
+  direction?: Direction;
 }
-
