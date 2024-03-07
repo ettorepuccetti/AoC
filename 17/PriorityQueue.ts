@@ -2,8 +2,10 @@ import { Node } from "./Node";
 
 export class PriorityQueue {
   private queue: Node[] = [];
-  private alreadyExtractedNodes: [number, number, number, number, number][] =
-    [];
+  private alreadyExtractedNodes: Pick<
+    Node,
+    "i" | "j" | "straightLine" | "direction"
+  >[] = [];
 
   public extractMin() {
     const extracted = this.queue.shift();
@@ -23,29 +25,21 @@ export class PriorityQueue {
   }
 
   public addToAlreadyExtracted(node: Node) {
-    this.alreadyExtractedNodes.push([
-      node.i,
-      node.j,
-      node.straightLineHorizontal,
-      node.straightLineVertical,
-      node.direction!,
-    ]);
+    this.alreadyExtractedNodes.push({
+      i: node.i,
+      j: node.j,
+      straightLine: node.straightLine,
+      direction: node.direction,
+    });
   }
 
   public isAlreadyExtracted(node: Node) {
-    for (let [
-      i,
-      j,
-      straightLineHorizontal,
-      straightLineVertical,
-      direction,
-    ] of this.alreadyExtractedNodes) {
+    for (let nodeInQueue of this.alreadyExtractedNodes) {
       if (
-        node.i === i &&
-        node.j === j &&
-        node.straightLineHorizontal === straightLineHorizontal &&
-        node.straightLineVertical === straightLineVertical &&
-        node.direction === direction
+        node.i === nodeInQueue.i &&
+        node.j === nodeInQueue.j &&
+        node.straightLine === nodeInQueue.straightLine
+        && node.direction === nodeInQueue.direction
       ) {
         return true;
       }
