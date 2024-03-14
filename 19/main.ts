@@ -20,14 +20,9 @@ export interface WorkFlow {
   steps: Step[];
 }
 
-export interface MachinePart {
-  x: number;
-  m: number;
-  a: number;
-  s: number;
-}
+export type MachinePart = Record<Category, number>;
 
-const START_WORKFLOW = "in";
+export const START_WORKFLOW = "in";
 const ACCEPTED = "A";
 const REJECTED = "R";
 

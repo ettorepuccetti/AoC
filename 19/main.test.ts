@@ -77,5 +77,4 @@ describe("19", () => {
     expect(result).toEqual("rfg");
   });
 
-  
 });
