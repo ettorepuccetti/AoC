@@ -147,7 +147,7 @@ describe("19 part 2", () => {
         name: START_WORKFLOW,
         steps: [
           {
-            condition: { category: "x", operator: "<", value: 2000 },
+            condition: { category: "x", operator: "<", value: 2 },
             destination: "first",
           },
           { destination: "second" },
@@ -157,7 +157,7 @@ describe("19 part 2", () => {
         name: "first",
         steps: [
           {
-            condition: { category: "m", operator: ">", value: 3500 },
+            condition: { category: "m", operator: ">", value: 3 },
             destination: "A",
           },
           { destination: "second" },
@@ -167,18 +167,18 @@ describe("19 part 2", () => {
         name: "second",
         steps: [
           {
-            condition: { category: "a", operator: "<", value: 10 },
+            condition: { category: "a", operator: "<", value: 2 },
             destination: "A",
           },
           { destination: "R" },
         ],
       },
     };
-    const result = countAcceptedOccurences(workflows);
+    const result = countAcceptedOccurences(workflows, 1, 4);
     expect(result).toBe(
-      1999 * 500 * 4000 * 4000 + // pass through first and accept
-        2001 * 4000 * 9 * 4000 + // pass directly to second and accept
-        1999 * 3500 * 9 * 4000 // pass through first, then second, then accept
+      1 * 1 * 4 * 4 + // pass through first and accept
+        3 * 4 * 1 * 4 + // pass directly to second and accept
+        1 * 3 * 1 * 4 // pass through first, then second, then accept
     );
   });
 

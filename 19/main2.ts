@@ -1,4 +1,11 @@
-import { Category, START_WORKFLOW, Step, WorkFlow } from "./main";
+import { readFileSync } from "fs";
+import {
+  Category,
+  START_WORKFLOW,
+  Step,
+  WorkFlow,
+  buildWorkflowMap,
+} from "./main";
 
 export type Interval = { min: number; max: number };
 
@@ -93,26 +100,42 @@ export function computeWorkflowInterval(
         workflows[stepIntervalResult.destination],
         stepIntervalResult.machinePartIntervalMatching
       );
-
-      if (!stepIntervalResult.machinePartIntervalLeftover) {
-        break;
-      }
-
-      machinePartIntervalConsidered =
-        stepIntervalResult.machinePartIntervalLeftover;
     }
+    
+    if (!stepIntervalResult.machinePartIntervalLeftover) {
+      break;
+    }
+
+    machinePartIntervalConsidered =
+      stepIntervalResult.machinePartIntervalLeftover;
   }
   return result;
 }
 
 export function countAcceptedOccurences(
-  workflowsInput: Record<string, WorkFlow>
+  workflowsInput: Record<string, WorkFlow>,
+  min: number = 1,
+  max: number = 4000
 ) {
   workflows = workflowsInput;
   return computeWorkflowInterval(workflowsInput[START_WORKFLOW], {
-    x: { min: 1, max: 4000 },
-    m: { min: 1, max: 4000 },
-    a: { min: 1, max: 4000 },
-    s: { min: 1, max: 4000 },
+    x: { min, max },
+    m: { min, max },
+    a: { min, max },
+    s: { min, max },
   });
 }
+
+function secondSolver() {
+  const inputLines: string[] = readFileSync("19/input.txt", "utf-8").split(
+    "\n"
+  );
+  const emptyLineIndex = inputLines.indexOf("");
+  const workflows: Record<string, WorkFlow> = buildWorkflowMap(
+    inputLines.slice(0, emptyLineIndex)
+  );
+  const result = countAcceptedOccurences(workflows);
+  console.log("Second puzzle:", result);
+}
+
+secondSolver();
