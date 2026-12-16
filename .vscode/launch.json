@@ -1,0 +1,28 @@
+{
+  // Both configurations run with the year folder (parent of the day folder) as cwd,
+  // because solutions read inputs with paths like "01/input.txt".
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "tsx: current file",
+      "type": "node",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${fileDirname}/..",
+      "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/tsx",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "skipFiles": ["<node_internals>/**", "${workspaceFolder}/node_modules/**"]
+    },
+    {
+      "name": "Jest: current file",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/jest/bin/jest.js",
+      "args": ["${file}"],
+      "cwd": "${fileDirname}/..",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    }
+  ]
+}

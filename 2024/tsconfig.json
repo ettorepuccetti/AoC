@@ -1,11 +1,3 @@
 {
-  "compilerOptions": {
-    "strict": true,
-    "target": "ES2021",
-    "module": "ES6",
-    "outDir": "out",
-    "sourceMap": true,
-    "moduleResolution": "Bundler",
-    "esModuleInterop": true
-  }
+  "extends": "../tsconfig.base.json"
 }

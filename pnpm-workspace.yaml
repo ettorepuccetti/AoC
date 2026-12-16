@@ -1,0 +1,7 @@
+# Every year folder with a package.json is a workspace package.
+# 2022 (Java/Maven) has none, so pnpm skips it.
+packages:
+  - "20*"
+
+allowBuilds:
+  esbuild: false
