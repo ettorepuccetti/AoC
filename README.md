@@ -6,6 +6,7 @@ My Advent of Code solutions, one folder per year.
 - [2023](2023/)
 - [2024](2024/)
 - [2025](2025/)
+- [2026](2026/)
 
 ## TypeScript years
 
@@ -32,7 +33,7 @@ Create the folder with these two files, then run `pnpm install` at the root:
   "private": true,
   "type": "module",
   "scripts": { "test": "jest" },
-  "jest": { "preset": "ts-jest", "testEnvironment": "node" }
+  "jest": { "preset": "ts-jest", "testEnvironment": "node", "passWithNoTests": true }
 }
 ```
 

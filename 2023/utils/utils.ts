@@ -4,7 +4,7 @@ import { createInterface } from "readline";
 
 export async function processFile(
   filePath: string,
-  callBackFirstPuzzle?: (line: string) => number,
+  callBackFirstPuzzle: (line: string) => number,
   callBackSecondPuzzle?: (line: string) => number
 ) {
   const fileStream = createReadStream(filePath);
@@ -18,12 +18,11 @@ export async function processFile(
   let secondResult = 0;
 
   for await (const line of rl) {
-    firstResult =
-      firstResult + (callBackFirstPuzzle ? callBackFirstPuzzle(line) : 0);
+    firstResult += callBackFirstPuzzle(line);
     secondResult =
       secondResult + (callBackSecondPuzzle ? callBackSecondPuzzle(line) : 0);
   }
-  callBackFirstPuzzle && console.log("first puzzle: ", firstResult);
+  console.log("first puzzle: ", firstResult);
   callBackSecondPuzzle && console.log("second puzzle: ", secondResult);
 }
 
