@@ -1,5 +1,7 @@
 package day05;
 
+import com.ettore.pi.FileReader;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Stack;
@@ -11,7 +13,7 @@ public class Main {
     }
 
     private static void secondSolver() {
-        List<String> fileInput = FileReader.readFile("src/main/java/day05/input.txt");
+        List<String> fileInput = FileReader.readFile("day05/input.txt");
         InputFileSplitter inputFileSplitter = new InputFileSplitter(fileInput);
         LabelExtractor labelExtractor = new LabelExtractor(inputFileSplitter.getCranesSetupLines());
         HashMap<Integer, Stack<Character>> cranesInitialConfig = labelExtractor.getCranesInitialSetup();
@@ -27,7 +29,7 @@ public class Main {
     }
 
     static void firstSolver() {
-        List<String> fileInput = FileReader.readFile("src/main/java/day05/input.txt");
+        List<String> fileInput = FileReader.readFile("day05/input.txt");
         InputFileSplitter inputFileSplitter = new InputFileSplitter(fileInput);
         LabelExtractor labelExtractor = new LabelExtractor(inputFileSplitter.getCranesSetupLines());
         HashMap<Integer, Stack<Character>> cranesInitialConfig = labelExtractor.getCranesInitialSetup();
