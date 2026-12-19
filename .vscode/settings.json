@@ -1,3 +1,13 @@
 {
-  "editor.formatOnSave": true
+  "editor.formatOnSave": true,
+
+  // Monorepo: tell the vscode-jest extension where each Jest project lives,
+  // so the ▶ buttons show up next to tests. Jest is hoisted to the root node_modules.
+  "jest.runMode": "on-demand",
+  "jest.virtualFolders": [
+    { "name": "2023", "rootPath": "2023", "jestCommandLine": "../node_modules/.bin/jest" },
+    { "name": "2024", "rootPath": "2024", "jestCommandLine": "../node_modules/.bin/jest" },
+    { "name": "2025", "rootPath": "2025", "jestCommandLine": "../node_modules/.bin/jest" },
+    { "name": "2026", "rootPath": "2026", "jestCommandLine": "../node_modules/.bin/jest" }
+  ]
 }

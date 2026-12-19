@@ -5,7 +5,7 @@
 ### 1. Install dependencies
 
 ```
-npm i
+pnpm install
 ```
 
 ### 2. Provide input puzzle

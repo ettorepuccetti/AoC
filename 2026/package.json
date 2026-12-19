@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "jest"
+    "test": "jest",
+    "day": "f() { tsx \"$1/main.ts\"; }; f",
+    "day:watch": "f() { tsx watch \"$1/main.ts\"; }; f"
   },
   "jest": {
     "preset": "ts-jest",
